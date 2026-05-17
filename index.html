@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>REAL SENSI V22 ULTRA</title>
+
+<style>
+
+:root{
+
+--main:#00d2ff;
+--gradient:linear-gradient(135deg,#00d2ff,#0066ff);
+--sec:#ff007f;
+
+--bg:#0d0f12;
+--container:#14171c;
+--card:#1c2026;
+--border:#2b3038;
+
+--text:#ffffff;
+--text2:#94a3b8;
+}
+
+[data-theme="realx"]{
+
+--main:#9b5cff;
+--gradient:linear-gradient(135deg,#7f00ff,#00d2ff);
+--sec:#ff00b7;
+
+--bg:#07070b;
+--container:#111217;
+--card:#191c24;
+--border:#313543;
+
+--text:#ffffff;
+--text2:#9ca3af;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:var(--bg);
+
+font-family:'Segoe UI',sans-serif;
+
+display:flex;
+
+justify-content:center;
+
+padding:20px;
+
+color:var(--text);
+}
+
+.container{
+
+width:100%;
+max-width:430px;
+
+background:var(--container);
+
+border:1px solid var(--border);
+
+border-radius:28px;
+
+padding:24px;
+
+position:relative;
+
+box-shadow:
+0 20px 40px rgba(0,0,0,.45);
+}
+
+.theme-btn{
+
+position:absolute;
+
+top:20px;
+right:20px;
+
+border:none;
+
+background:var(--gradient);
+
+padding:8px 15px;
+
+border-radius:20px;
+
+color:#fff;
+
+font-size:11px;
+
+font-weight:900;
+
+cursor:pointer;
+}
+
+.header{
+
+text-align:center;
+
+margin-top:10px;
+
+margin-bottom:25px;
+}
+
+.header h1{
+
+font-size:32px;
+
+font-weight:900;
+}
+
+.header h1 span{
+
+background:var(--gradient);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+}
+
+.header p{
+
+color:var(--text2);
+
+font-size:11px;
+
+margin-top:5px;
+
+letter-spacing:1px;
+}
+
+.field{
+
+margin-bottom:15px;
+}
+
+.field label{
+
+display:block;
+
+margin-bottom:7px;
+
+font-size:11px;
+
+font-weight:700;
+
+color:var(--text2);
+}
+
+input,
+select{
+
+width:100%;
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+padding:15px;
+
+border-radius:14px;
+
+color:var(--text);
+
+outline:none;
+
+font-size:14px;
+}
+
+input:focus,
+select:focus{
+
+border-color:var(--main);
+
+box-shadow:
+0 0 12px rgba(0,210,255,.2);
+}
+
+.btn{
+
+width:100%;
+
+border:none;
+
+padding:18px;
+
+border-radius:16px;
+
+background:var(--gradient);
+
+color:#fff;
+
+font-size:14px;
+
+font-weight:900;
+
+cursor:pointer;
+
+margin-top:12px;
+}
+
+.loader{
+
+display:none;
+
+text-align:center;
+
+margin:30px 0;
+}
+
+.spinner{
+
+width:45px;
+height:45px;
+
+border-radius:50%;
+
+border:4px solid rgba(255,255,255,.08);
+
+border-top:4px solid var(--main);
+
+margin:auto;
+
+animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+
+to{
+transform:rotate(360deg);
+}
+}
+
+.loader-text{
+
+margin-top:15px;
+
+color:var(--main);
+
+font-size:12px;
+
+font-weight:700;
+}
+
+.result{
+
+display:none;
+
+margin-top:25px;
+}
+
+.badge{
+
+background:rgba(0,210,255,.08);
+
+border:
+1px solid rgba(0,210,255,.15);
+
+padding:14px;
+
+border-radius:14px;
+
+text-align:center;
+
+font-size:12px;
+
+font-weight:800;
+
+color:var(--main);
+
+margin-bottom:15px;
+}
+
+.copy-btn{
+
+width:100%;
+
+background:none;
+
+border:1px solid var(--main);
+
+padding:14px;
+
+border-radius:12px;
+
+color:var(--main);
+
+font-weight:800;
+
+cursor:pointer;
+
+margin-bottom:15px;
+}
+
+.card{
+
+background:var(--card);
+
+border:1px solid var(--border);
+
+border-left:4px solid var(--main);
+
+border-radius:16px;
+
+padding:18px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:12px;
+}
+
+.card.red{
+
+border-left:4px solid var(--sec);
+}
+
+.card-label{
+
+font-size:12px;
+
+font-weight:700;
+
+color:var(--text2);
+}
+
+.card-value{
+
+font-size:28px;
+
+font-weight:900;
+}
+
+.footer{
+
+margin-top:20px;
+
+text-align:center;
+
+font-size:11px;
+
+color:var(--text2);
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<button
+class="theme-btn"
+onclick="toggleTheme()"
+>
+⚡ REALX
+</button>
+
+<div class="header">
+
+<h1>
+REAL <span>SENSI</span>
+</h1>
+
+<p>
+ULTRA RELEASE V22
+</p>
+
+</div>
+
+<div class="field">
+
+<label>MARCA</label>
+
+<input
+type="text"
+id="marca"
+placeholder="Samsung"
+/>
+
+</div>
+
+<div class="field">
+
+<label>MODELO</label>
+
+<input
+type="text"
+id="modelo"
+placeholder="Galaxy A32"
+/>
+
+</div>
+
+<div class="field">
+
+<label>INFLUENCIADOR</label>
+
+<input
+list="lista"
+id="famoso"
+placeholder="CEROL"
+/>
+
+<datalist id="lista">
+
+<option>CEROL</option>
+<option>NOBRU</option>
+<option>WHITE FF</option>
+<option>RUOK FF</option>
+<option>LOUD WILL</option>
+<option>RAISTAR</option>
+<option>THURZIN</option>
+<option>BAK</option>
+
+</datalist>
+
+</div>
+
+<div class="field">
+
+<label>DPI MANUAL</label>
+
+<input
+type="number"
+id="dpi"
+placeholder="700"
+/>
+
+</div>
+
+<div class="field">
+
+<label>TIPO DE SENSI</label>
+
+<select id="tipo">
+
+<option value="ALTA">
+ALTA (150 - 200)
+</option>
+
+<option value="MEDIA" selected>
+MÉDIA (120 - 170)
+</option>
+
+<option value="BAIXA">
+BAIXA (100 - 150)
+</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label>MODO</label>
+
+<select id="modo">
+
+<option value="NORMAL">
+NORMAL
+</option>
+
+<option value="MEDIO">
+MÉDIO
+</option>
+
+<option value="ESPECIAL">
+ESPECIAL
+</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label>CALIBRAGEM</label>
+
+<select id="calibragem">
+
+<option value="PADRAO">
+PADRÃO
+</option>
+
+<option value="ESTAVEL">
+ESTABILIDADE
+</option>
+
+<option value="PRECISA">
+PRECISÃO
+</option>
+
+<option value="PRO">
+PRO PLAYER
+</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label>SNIPER BOOST IA</label>
+
+<select id="sniper">
+
+<option value="OFF">
+DESATIVADO
+</option>
+
+<option value="ON" selected>
+ATIVADO
+</option>
+
+</select>
+
+</div>
+
+<button
+class="btn"
+onclick="processar()"
+>
+MAPEAR IA & GERAR SENSI
+</button>
+
+<div
+class="loader"
+id="loader"
+>
+
+<div class="spinner"></div>
+
+<div
+class="loader-text"
+id="loaderText"
+>
+Conectando IA...
+</div>
+
+</div>
+
+<div
+class="result"
+id="result"
+>
+
+<div class="badge">
+OTIMIZAÇÃO FINALIZADA COM SUCESSO
+</div>
+
+<button
+class="copy-btn"
+onclick="copiarConfig()"
+>
+📋 COPIAR CONFIG
+</button>
+
+<div id="cards"></div>
+
+</div>
+
+<div class="footer">
+REAL SENSI ENGINE IA • V22 ULTRA
+</div>
+
+</div>
+
+<script>
+
+let textoFinal="";
+
+function toggleTheme(){
+
+const atual=
+document.documentElement
+.getAttribute("data-theme");
+
+if(atual==="realx"){
+
+document.documentElement
+.removeAttribute("data-theme");
+
+}else{
+
+document.documentElement
+.setAttribute(
+"data-theme",
+"realx"
+);
+}
+}
+
+function get(id){
+
+return document
+.getElementById(id)
+.value
+.toUpperCase()
+.trim();
+}
+
+function processar(){
+
+if(
+
+!get("marca") ||
+!get("modelo") ||
+!get("famoso") ||
+!document
+.getElementById("dpi")
+.value
+
+){
+
+alert(
+"Preencha todos os campos."
+);
+
+return;
+}
+
+document
+.getElementById("result")
+.style.display="none";
+
+document
+.getElementById("loader")
+.style.display="block";
+
+const msgs=[
+
+"Escaneando hardware...",
+
+"Aplicando DPI...",
+
+"Calibrando estabilidade...",
+
+"Ativando Sniper Boost...",
+
+"Gerando sensibilidade PRO..."
+];
+
+let i=0;
+
+const inter=setInterval(()=>{
+
+if(i<msgs.length){
+
+document
+.getElementById("loaderText")
+.innerText=msgs[i];
+
+i++;
+}
+
+},500);
+
+setTimeout(()=>{
+
+clearInterval(inter);
+
+document
+.getElementById("loader")
+.style.display="none";
+
+gerar();
+
+},2800);
+}
+
+function gerar(){
+
+const dados={
+
+marca:get("marca"),
+
+modelo:get("modelo"),
+
+famoso:get("famoso"),
+
+tipo:get("tipo"),
+
+modo:get("modo"),
+
+dpi:parseInt(
+document
+.getElementById("dpi")
+.value
+)||700
+};
+
+const calibragem=
+document
+.getElementById("calibragem")
+.value;
+
+const sniper=
+document
+.getElementById("sniper")
+.value;
+
+const aparelho=
+`${dados.marca} ${dados.modelo}`;
+
+const seed=(str)=>{
+
+return str
+.split("")
+.reduce(
+(a,c,i)=>
+a+
+(
+c.charCodeAt(0)
+*(i+1)
+),
+0
+);
+};
+
+const seedA=seed(aparelho);
+
+const seedF=seed(dados.famoso);
+
+let usados=[];
+
+function engine(mult){
+
+let min,max;
+
+if(dados.tipo==="ALTA"){
+
+min=150;
+max=200;
+
+}else if(dados.tipo==="BAIXA"){
+
+min=100;
+max=150;
+
+}else{
+
+min=120;
+max=170;
+}
+
+let valor=
+
+min+
+
+(
+(
+seedA*mult+
+dados.dpi*seedF
+)
+
+%
+
+(
+max-min+1
+)
+);
+
+if(dados.modo==="MEDIO"){
+valor+=4;
+}
+
+if(dados.modo==="ESPECIAL"){
+valor+=8;
+}
+
+if(calibragem==="ESTAVEL"){
+valor+=2;
+}
+
+if(calibragem==="PRECISA"){
+valor+=5;
+}
+
+if(calibragem==="PRO"){
+valor+=8;
+}
+
+if(sniper==="ON"){
+
+valor+=8;
+
+if(mult>=19){
+valor+=4;
+}
+}
+
+if(valor>max){
+valor=max;
+}
+
+if(valor<min){
+valor=min;
+}
+
+while(usados.includes(valor)){
+
+valor--;
+
+if(valor<min){
+valor=max;
+}
+}
+
+usados.push(valor);
+
+return valor;
+}
+
+const geral=engine(7);
+
+const red=engine(13);
+
+const mira2=engine(19);
+
+const mira4=engine(23);
+
+const botao=
+
+(
+dados.tipo==="ALTA"
+?45
+:52
+)
+
++
+
+(
+(
+seedA+
+dados.dpi
+)%10
+);
+
+document
+.getElementById("cards")
+.innerHTML=`
+
+<div class="card">
+
+<div class="card-label">
+GERAL
+</div>
+
+<div class="card-value">
+${geral}
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-label">
+RED DOT
+</div>
+
+<div class="card-value">
+${red}
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-label">
+MIRA 2X
+</div>
+
+<div class="card-value">
+${mira2}
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-label">
+MIRA 4X
+</div>
+
+<div class="card-value">
+${mira4}
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-label">
+MODO
+</div>
+
+<div class="card-value">
+${dados.modo}
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-label">
+CALIBRAGEM
+</div>
+
+<div class="card-value">
+${calibragem}
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-label">
+SNIPER BOOST
+</div>
+
+<div class="card-value">
+${sniper}
+</div>
+
+</div>
+
+<div class="card red">
+
+<div class="card-label">
+BOTÃO DE TIRO
+</div>
+
+<div class="card-value">
+${botao}%
+</div>
+
+</div>
+`;
+
+textoFinal=
+
+`REAL SENSI V22 ULTRA
+
+DISPOSITIVO:
+${aparelho}
+
+DPI:
+${dados.dpi}
+
+BASE IA:
+${dados.famoso}
+
+GERAL:
+${geral}
+
+RED DOT:
+${red}
+
+MIRA 2X:
+${mira2}
+
+MIRA 4X:
+${mira4}
+
+MODO:
+${dados.modo}
+
+CALIBRAGEM:
+${calibragem}
+
+SNIPER BOOST:
+${sniper}
+
+BOTÃO:
+${botao}%`;
+
+document
+.getElementById("result")
+.style.display="block";
+}
+
+function copiarConfig(){
+
+navigator
+.clipboard
+.writeText(textoFinal);
+
+alert(
+"Configuração copiada!"
+);
+}
+
+</script>
+
+</body>
+  </html>
